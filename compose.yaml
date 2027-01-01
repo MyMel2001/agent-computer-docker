@@ -1,0 +1,37 @@
+services:
+  agent-computer:
+    build: .
+    image: agent-computer-docker:26.04
+    container_name: agent-computer
+    restart: unless-stopped
+    init: true
+    shm_size: "2g"
+    ports:
+      - "7374:7374"
+      - "6080:6080"
+      - "6090-6120:6090-6120"
+    volumes:
+      # Back this host path with an XFS filesystem for reflink/CoW clones & worktrees
+      - agent_xfs_workspace:/workspace
+      # Isolated state volume so full /workspace never blocks T3 Code
+      - t3_code_data:/var/lib/t3-code
+      # Disk-backed /tmp (avoid tmpfs)
+      - agent_tmp:/tmp
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - seccomp:unconfined
+
+volumes:
+  agent_xfs_workspace:
+    driver: local
+    driver_opts:
+      type: xfs
+      o: rw
+      device: /dev/sdX1 # Replace with your XFS block device or loop-backed XFS mount
+  t3_code_data:
+  agent_tmp:
