@@ -8,7 +8,7 @@ services:
     shm_size: "2g"
     ports:
       - "7374:7374"
-      - "6080:6080"
+      - "6084:6080"
       - "6090-6120:6090-6120"
     volumes:
       # Back this host path with an XFS filesystem for reflink/CoW clones & worktrees
