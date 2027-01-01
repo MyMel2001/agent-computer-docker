@@ -11,7 +11,7 @@ An Ubuntu 26.04 X11/GNOME desktop container built for multi-agent coding, browse
 
 3. Connect:
    - **SSH:** `ssh bot@<host> -p 7374` (password: `pa$5wd`)
-   - **noVNC (default session):** `http://<host>:6080/vnc.html`
+   - **noVNC (default session):** `http://<host>:6084/vnc.html`
 
 ## Key Differences from Stock Ubuntu
 
